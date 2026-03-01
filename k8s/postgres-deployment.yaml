@@ -1,0 +1,56 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: cloudnetmonitor-db-pvc
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cloudnetmonitor-db
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cloudnetmonitor-db
+  template:
+    metadata:
+      labels:
+        app: cloudnetmonitor-db
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:15
+          env:
+            - name: POSTGRES_USER
+              value: postgres
+            - name: POSTGRES_PASSWORD
+              value: postgres
+            - name: POSTGRES_DB
+              value: cloudnetmonitor
+          ports:
+            - containerPort: 5432
+          volumeMounts:
+            - mountPath: /var/lib/postgresql/data
+              name: db-data
+      volumes:
+        - name: db-data
+          persistentVolumeClaim:
+            claimName: cloudnetmonitor-db-pvc
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cloudnetmonitor-db
+spec:
+  selector:
+    app: cloudnetmonitor-db
+  ports:
+    - port: 5432
+      targetPort: 5432
+
