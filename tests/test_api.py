@@ -3,10 +3,26 @@ API Tests for CloudNetMonitor
 
 """
 
-import requests
+import os
+import sys
+# make sure project root is on path so we can import backend module
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+
+# use an in-memory sqlite database for tests
+os.environ["DB_URL"] = "sqlite:///:memory:"
+
+from fastapi.testclient import TestClient
 import pytest
 
-API_URL = "http://localhost:8000"
+from backend.main import app
+
+client = TestClient(app)
+
+
+def setup_module(module):
+    """Initialize the database schema for in-memory sqlite before any tests run."""
+    from backend.database import Base, engine
+    Base.metadata.create_all(bind=engine)
 
 
 class TestMetricsEndpoint:
@@ -23,7 +39,7 @@ class TestMetricsEndpoint:
         }
         
         # Send POST request
-        response = requests.post(f"{API_URL}/metrics", json=metric_data)
+        response = client.post("/metrics", json=metric_data)
         
         # Verify response
         assert response.status_code == 200
@@ -37,7 +53,7 @@ class TestNodesEndpoint:
     def test_get_nodes_list(self):
         """Test retrieving list of nodes"""
         # Sending GET request
-        response = requests.get(f"{API_URL}/nodes")
+        response = client.get("/nodes")
         
         # Verify response
         assert response.status_code == 200
@@ -57,10 +73,9 @@ class TestHistoryEndpoint:
             "memory": 55.0,
             "network": 100.0
         }
-        requests.post(f"{API_URL}/metrics", json=metric_data)
-        
+        client.post("/metrics", json=metric_data)
         # Get history for the node
-        response = requests.get(f"{API_URL}/history/history-test-node")
+        response = client.get("/history/history-test-node")
         
 
         assert response.status_code == 200
@@ -74,7 +89,7 @@ class TestAlertsEndpoint:
     def test_get_alerts_list(self):
         """Test retrieving alerts list"""
         # Sending GET request
-        response = requests.get(f"{API_URL}/alerts")
+        response = client.get("/alerts")
         
 
         assert response.status_code == 200
