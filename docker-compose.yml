@@ -18,19 +18,21 @@ services:
       retries: 10
 
   backend:
-    build: ./backend
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
     container_name: cloudnetmonitor-backend
     depends_on:
       db:
         condition: service_healthy
-    command: ["./wait-for-db.sh", "db", "uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+    command: ["uvicorn", "backend.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
     environment:
       DB_URL: postgresql://postgres:postgres@db:5432/cloudnetmonitor
       PORT: 8000
     ports:
       - "8000:8000"
     volumes:
-      - ./backend:/app
+      - ./backend:/app/backend
 
   frontend:
     build: ./frontend

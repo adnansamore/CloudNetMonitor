@@ -5,10 +5,11 @@ API Tests for CloudNetMonitor
 
 import os
 import sys
-# make sure project root is on path so we can import backend module
+
+
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
-# use an in-memory sqlite database for tests
+# in-memory sqlite database for tests
 os.environ["DB_URL"] = "sqlite:///:memory:"
 
 from fastapi.testclient import TestClient
