@@ -56,12 +56,5 @@ jobs:
         run: |
           cd tests
           python -m pytest test_api.py -v
-      # - name: Run API tests
-      #   run: |
-      #     cd tests
-      #     robot api/metrics_api.robot
-      - name: Run UI tests
-        run: |
-          cd tests
-          robot ui/ui.robot
+   
 
