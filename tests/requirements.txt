@@ -1,0 +1,8 @@
+pytest==7.4.3
+requests==2.31.0
+python-dotenv==1.0.0
+robotframework==7.0
+robotframework-requests==0.9.6
+robotframework-seleniumlibrary==6.1.3
+selenium==4.15.2
+webdriver-manager==4.0.1
