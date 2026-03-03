@@ -31,3 +31,5 @@ frontend/.vite/
 .env
 .env.*
 
+*.png
+

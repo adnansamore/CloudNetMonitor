@@ -3,9 +3,9 @@ from datetime import datetime
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from alerts import check_alert
-from database import SessionLocal, engine
-from models import Base, Metric
+from backend.alerts import check_alert
+from backend.database import SessionLocal, engine
+from backend.models import Base, Metric
 
 Base.metadata.create_all(bind=engine)
 
