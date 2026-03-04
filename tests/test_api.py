@@ -29,8 +29,6 @@ class TestMetricsEndpoint:
     """Test POST /metrics endpoint"""
     
     def test_receive_metrics_endpoint(self):
-        """Test sending metrics to the /metrics endpoint"""
-        # Preparing metric data
         metric_data = {
             "node": "test-node-1",
             "cpu": 45.5,
@@ -38,10 +36,10 @@ class TestMetricsEndpoint:
             "network": 125.8
         }
         
-        # Send POST request
+      
         response = client.post("/metrics", json=metric_data)
         
-        # Verify response
+       
         assert response.status_code == 200
         data = response.json()
         assert "alerts" in data
@@ -51,11 +49,10 @@ class TestNodesEndpoint:
     """Test GET /nodes endpoint"""
     
     def test_get_nodes_list(self):
-        """Test retrieving list of nodes"""
-        # Sending GET request
+      
         response = client.get("/nodes")
         
-        # Verify response
+ 
         assert response.status_code == 200
         data = response.json()
         assert isinstance(data, list)
@@ -65,7 +62,6 @@ class TestHistoryEndpoint:
     """Test GET /history/{node} endpoint"""
     
     def test_get_node_history(self):
-        """Test retrieving node history"""
 
         metric_data = {
             "node": "history-test-node",
@@ -74,10 +70,9 @@ class TestHistoryEndpoint:
             "network": 100.0
         }
         client.post("/metrics", json=metric_data)
-        # Get history for the node
+
         response = client.get("/history/history-test-node")
         
-
         assert response.status_code == 200
         data = response.json()
         assert isinstance(data, list)
@@ -87,11 +82,9 @@ class TestAlertsEndpoint:
     """Test GET /alerts endpoint"""
     
     def test_get_alerts_list(self):
-        """Test retrieving alerts list"""
-        # Sending GET request
+
         response = client.get("/alerts")
         
-
         assert response.status_code == 200
         data = response.json()
         assert isinstance(data, list)

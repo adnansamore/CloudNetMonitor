@@ -61,7 +61,7 @@ def history(node: str):
     finally:
         db.close()
 
-    # Reverse so the oldest is first for nicer charting
+   
     return list(reversed(data))
 
 
@@ -72,7 +72,6 @@ def list_nodes():
     """
     db = SessionLocal()
     try:
-        # Grab a chunk of recent metrics and pick the newest per node in Python.
         recent = (
             db.query(Metric)
             .order_by(Metric.timestamp.desc())
@@ -84,8 +83,6 @@ def list_nodes():
 
     latest_by_node = {}
     for m in recent:
-        # Because we ordered by timestamp desc, the first time we see a node
-        # is already its latest metric.
         if m.node not in latest_by_node:
             latest_by_node[m.node] = m
 
@@ -93,7 +90,7 @@ def list_nodes():
     nodes = []
     for node_name, metric in latest_by_node.items():
         seconds_since = (now - metric.timestamp).total_seconds()
-        online = seconds_since < 10  # seen in the last 10 seconds
+        online = seconds_since < 10  
 
         nodes.append(
             {
@@ -113,7 +110,6 @@ def list_nodes():
 def list_alerts():
     """
     Build a simple alert list from the most recent metrics.
-    We don't store alerts separately, we just compute them on the fly.
     """
     db = SessionLocal()
     try:

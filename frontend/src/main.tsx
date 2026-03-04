@@ -5,7 +5,7 @@ import App from "./App";
 import theme from "./theme";
 import "./index.css";
 
-// Chart.js imports for react-chartjs-2
+
 import {
   BarElement,
   CategoryScale,

@@ -39,8 +39,7 @@ export default function Dashboard() {
         setNodes(nodesRes.data);
         setAlerts(alertsRes.data);
 
-        // Only change the selected node if there is none yet,
-        // or if the previously selected node disappeared.
+        
         setSelectedNode((prev) => {
           if (!prev) {
             return nodesRes.data.length > 0 ? nodesRes.data[0].name : null;

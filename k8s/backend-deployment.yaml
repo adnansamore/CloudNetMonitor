@@ -14,8 +14,8 @@ spec:
     spec:
       containers:
         - name: backend
-          # Replace this with your real image name when you push to a registry
-          image: your-docker-user/cloudnetmonitor-backend:latest
+        
+          image: adnansamore/cloudnetmonitor-backend:latest
           env:
             - name: DB_URL
               value: postgresql://postgres:postgres@cloudnetmonitor-db:5432/cloudnetmonitor

@@ -14,8 +14,8 @@ spec:
     spec:
       containers:
         - name: frontend
-          # Replace this with your real image name when you push to a registry
-          image: your-docker-user/cloudnetmonitor-frontend:latest
+         
+          image: adnansamore/cloudnetmonitor-frontend:latest
           env:
             - name: VITE_API_URL
               value: http://cloudnetmonitor-backend:8000

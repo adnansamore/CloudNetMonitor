@@ -10,7 +10,6 @@ from requests.exceptions import RequestException
 
 
 def collect_metrics(node_name: str) -> Dict[str, Any]:
-    """Collect basic system metrics for the given node."""
     return {
         "node": node_name,
         "cpu": psutil.cpu_percent(interval=0.5),

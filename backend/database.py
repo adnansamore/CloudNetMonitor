@@ -2,18 +2,15 @@ import os
 
 from sqlalchemy import create_engine
 from sqlalchemy.orm import declarative_base, sessionmaker
+from sqlalchemy.pool import StaticPool
 
-# Allow overriding the DB URL from the environment (used by docker-compose)
 DATABASE_URL = os.getenv(
     "DB_URL",
     "postgresql://postgres:postgres@db/cloudnetmonitor",
 )
 
-# special handling when running with in-memory sqlite: we need a single shared connection
-# otherwise each new connection gets a fresh empty database and tables disappear.
-if DATABASE_URL.startswith("sqlite://") and ":memory:" in DATABASE_URL:
-    from sqlalchemy.pool import StaticPool
 
+if DATABASE_URL.startswith("sqlite://") and ":memory:" in DATABASE_URL:
     engine = create_engine(
         DATABASE_URL,
         connect_args={"check_same_thread": False},
